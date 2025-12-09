@@ -1,0 +1,100 @@
+/* ===================================
+   VARIÁVEIS CSS
+   Definição de cores, espaçamentos e tipografia
+   =================================== */
+
+:root {
+    /* === CORES PRINCIPAIS === */
+    --cor-primaria: #2563eb;
+    --cor-primaria-escura: #1e40af;
+    --cor-primaria-clara: #3b82f6;
+    
+    --cor-secundaria: #64748b;
+    --cor-destaque: #f59e0b;
+    
+    /* === CORES DE FUNDO === */
+    --fundo-claro: #ffffff;
+    --fundo-secundario: #f8fafc;
+    --fundo-escuro: #1e293b;
+    
+    /* === CORES DE TEXTO === */
+    --texto-principal: #1e293b;
+    --texto-secundario: #64748b;
+    --texto-claro: #ffffff;
+    
+    /* === CORES DE ESTADO === */
+    --cor-sucesso: #10b981;
+    --cor-erro: #ef4444;
+    --cor-alerta: #f59e0b;
+    
+    /* === SOMBRAS === */
+    --sombra-pequena: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --sombra-media: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --sombra-grande: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --sombra-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    
+    /* === ESPAÇAMENTOS === */
+    --espaco-xs: 0.5rem;    /* 8px */
+    --espaco-sm: 1rem;      /* 16px */
+    --espaco-md: 2rem;      /* 32px */
+    --espaco-lg: 4rem;      /* 64px */
+    --espaco-xl: 6rem;      /* 96px */
+    
+    /* === TIPOGRAFIA === */
+    --fonte-principal: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --fonte-codigo: 'Courier New', monospace;
+    
+    --tamanho-base: 16px;
+    --tamanho-pequeno: 0.875rem;   /* 14px */
+    --tamanho-grande: 1.125rem;    /* 18px */
+    --tamanho-titulo-1: 2.5rem;    /* 40px */
+    --tamanho-titulo-2: 2rem;      /* 32px */
+    --tamanho-titulo-3: 1.5rem;    /* 24px */
+    
+    /* === BORDAS === */
+    --borda-raio-pequeno: 6px;
+    --borda-raio-medio: 12px;
+    --borda-raio-grande: 20px;
+    --borda-raio-circulo: 50%;
+    
+    /* === TRANSIÇÕES === */
+    --transicao-rapida: 0.2s ease;
+    --transicao-normal: 0.3s ease;
+    --transicao-lenta: 0.5s ease;
+    
+    /* === LARGURAS === */
+    --largura-maxima: 1200px;
+    --largura-conteudo: 800px;
+    
+    /* === Z-INDEX === */
+    --z-menu: 1000;
+    --z-modal: 2000;
+    --z-tooltip: 3000;
+}
+
+/* === TEMA ESCURO === */
+[data-theme="dark"] {
+    /* Cores principais - mais vibrantes no escuro */
+    --cor-primaria: #3b82f6;
+    --cor-primaria-escura: #2563eb;
+    --cor-primaria-clara: #60a5fa;
+    
+    --cor-secundaria: #94a3b8;
+    --cor-destaque: #fbbf24;
+    
+    /* Fundos escuros */
+    --fundo-claro: #0f172a;
+    --fundo-secundario: #1e293b;
+    --fundo-escuro: #0f172a;
+    
+    /* Textos claros */
+    --texto-principal: #f1f5f9;
+    --texto-secundario: #94a3b8;
+    --texto-claro: #f1f5f9;
+    
+    /* Sombras mais sutis no tema escuro */
+    --sombra-pequena: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --sombra-media: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --sombra-grande: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --sombra-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}

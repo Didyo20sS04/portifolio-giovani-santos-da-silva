@@ -1,0 +1,711 @@
+/* ===================================
+   ESTILOS PRINCIPAIS
+   Portfólio Pessoal - Giovani
+   =================================== */
+
+/* Importa os arquivos de reset e variáveis */
+@import url('reset.css');
+@import url('variables.css');
+
+/* ===================================
+   ESTILOS GLOBAIS
+   =================================== */
+
+html {
+    font-size: var(--tamanho-base);
+}
+
+body {
+    font-family: var(--fonte-principal);
+    color: var(--texto-principal);
+    background-color: var(--fundo-claro);
+}
+
+/* Container para centralizar conteúdo */
+.container {
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 0 var(--espaco-sm);
+}
+
+/* ===================================
+   HEADER E NAVEGAÇÃO
+   =================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--fundo-claro);
+    box-shadow: var(--sombra-media);
+    z-index: var(--z-menu);
+}
+
+.navbar {
+    padding: var(--espaco-sm) 0;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: var(--tamanho-titulo-3);
+    font-weight: 700;
+    color: var(--cor-primaria);
+    transition: color var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover no logo */
+.logo:hover {
+    color: var(--cor-primaria-escura);
+}
+
+.nav-menu {
+    display: flex;
+    gap: var(--espaco-md);
+}
+
+.nav-link {
+    padding: var(--espaco-xs) var(--espaco-sm);
+    border-radius: var(--borda-raio-pequeno);
+    font-weight: 500;
+    transition: all var(--transicao-normal);
+    position: relative;
+}
+
+/* Pseudo-classe :hover nos links */
+.nav-link:hover {
+    color: var(--cor-primaria);
+    background-color: var(--fundo-secundario);
+}
+
+/* Pseudo-classe :active (quando clica) */
+.nav-link:active {
+    transform: scale(0.95);
+}
+
+/* Link ativo (página atual) */
+.nav-link.active {
+    color: var(--cor-primaria);
+    background-color: var(--fundo-secundario);
+}
+
+/* Pseudo-elemento ::after para linha animada */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--cor-primaria);
+    transition: all var(--transicao-normal);
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+/* Botão de alternância de tema */
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--cor-primaria);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--borda-raio-circulo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transicao-normal);
+    margin-left: var(--espaco-sm);
+    font-size: 1.2rem;
+}
+
+.theme-toggle:hover {
+    background-color: var(--cor-primaria);
+    transform: rotate(180deg);
+}
+
+.theme-toggle:hover .theme-icon {
+    filter: brightness(0) invert(1);
+}
+
+.theme-icon {
+    transition: all var(--transicao-normal);
+}
+
+/* Menu mobile (hamburguer) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--texto-principal);
+    border-radius: var(--borda-raio-pequeno);
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover no hamburguer */
+.hamburger:hover span {
+    background-color: var(--cor-primaria);
+}
+
+/* ===================================
+   SEÇÕES PRINCIPAIS
+   =================================== */
+
+.secao {
+    padding: var(--espaco-xl) 0;
+    min-height: calc(100vh - 80px);
+    margin-top: 80px; /* Altura do header fixo */
+}
+
+/* Primeira seção remove margin-top duplicado */
+.secao:first-of-type {
+    margin-top: 80px;
+}
+
+.secao-alternada {
+    background-color: var(--fundo-secundario);
+}
+
+.titulo-secao {
+    font-size: var(--tamanho-titulo-1);
+    margin-bottom: var(--espaco-md);
+    color: var(--cor-primaria);
+    text-align: center;
+}
+
+.subtitulo-secao {
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-grande);
+    margin-bottom: var(--espaco-lg);
+}
+
+/* ===================================
+   SEÇÃO: SOBRE MIM
+   =================================== */
+
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--espaco-lg);
+    align-items: start;
+    margin-top: var(--espaco-md);
+}
+
+.sobre-imagem {
+    position: sticky;
+    top: 100px;
+}
+
+.foto-perfil {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-primaria-escura));
+    border-radius: var(--borda-raio-circulo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-claro);
+    font-weight: 600;
+    font-size: var(--tamanho-grande);
+    box-shadow: var(--sombra-grande);
+    transition: transform var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover na foto */
+.foto-perfil:hover {
+    transform: scale(1.05);
+}
+
+.sobre-texto h2 {
+    font-size: var(--tamanho-titulo-2);
+    margin-bottom: var(--espaco-sm);
+}
+
+.sobre-texto p {
+    margin-bottom: var(--espaco-sm);
+    color: var(--texto-secundario);
+    line-height: 1.8;
+}
+
+.sobre-texto h3 {
+    margin-top: var(--espaco-md);
+    margin-bottom: var(--espaco-sm);
+    color: var(--cor-primaria);
+}
+
+.lista-hobbies {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espaco-sm);
+}
+
+.lista-hobbies li {
+    padding: var(--espaco-sm);
+    background-color: var(--fundo-secundario);
+    border-radius: var(--borda-raio-pequeno);
+    border-left: 4px solid var(--cor-primaria);
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover nos hobbies */
+.lista-hobbies li:hover {
+    background-color: var(--fundo-claro);
+    transform: translateX(5px);
+    box-shadow: var(--sombra-media);
+}
+
+/* Pseudo-classe :nth-child para alternar cores */
+.lista-hobbies li:nth-child(odd) {
+    border-left-color: var(--cor-primaria);
+}
+
+.lista-hobbies li:nth-child(even) {
+    border-left-color: var(--cor-destaque);
+}
+
+/* ===================================
+   SEÇÃO: FORMAÇÃO
+   =================================== */
+
+.formacao-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--espaco-md);
+    margin-top: var(--espaco-md);
+}
+
+.card-formacao {
+    background-color: var(--fundo-claro);
+    padding: var(--espaco-md);
+    border-radius: var(--borda-raio-medio);
+    box-shadow: var(--sombra-media);
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover nos cards */
+.card-formacao:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--sombra-grande);
+}
+
+.icone-card {
+    font-size: 3rem;
+    margin-bottom: var(--espaco-sm);
+}
+
+.card-formacao h3 {
+    color: var(--cor-primaria);
+    margin-bottom: var(--espaco-md);
+    font-size: var(--tamanho-titulo-3);
+}
+
+.item-formacao {
+    margin-bottom: var(--espaco-md);
+    padding-bottom: var(--espaco-md);
+    border-bottom: 1px solid var(--fundo-secundario);
+}
+
+/* Pseudo-classe :last-child para remover borda do último item */
+.item-formacao:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.item-formacao h4 {
+    color: var(--texto-principal);
+    margin-bottom: var(--espaco-xs);
+}
+
+.instituicao {
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-pequeno);
+    margin-bottom: var(--espaco-xs);
+}
+
+.periodo {
+    color: var(--cor-destaque);
+    font-weight: 600;
+    font-size: var(--tamanho-pequeno);
+    margin-bottom: var(--espaco-xs);
+}
+
+/* ===================================
+   SEÇÃO: PORTFÓLIO
+   =================================== */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--espaco-md);
+    margin-top: var(--espaco-md);
+}
+
+.card-projeto {
+    background-color: var(--fundo-claro);
+    border-radius: var(--borda-raio-medio);
+    overflow: hidden;
+    box-shadow: var(--sombra-media);
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classe :hover nos projetos */
+.card-projeto:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--sombra-xl);
+}
+
+.imagem-projeto {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, var(--cor-primaria), var(--cor-destaque));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--texto-claro);
+    font-weight: 600;
+    font-size: var(--tamanho-grande);
+    transition: filter var(--transicao-normal);
+}
+
+.card-projeto:hover .imagem-projeto {
+    filter: brightness(1.1);
+}
+
+.info-projeto {
+    padding: var(--espaco-md);
+}
+
+.info-projeto h3 {
+    color: var(--texto-principal);
+    margin-bottom: var(--espaco-sm);
+    font-size: var(--tamanho-titulo-3);
+}
+
+.info-projeto p {
+    color: var(--texto-secundario);
+    margin-bottom: var(--espaco-sm);
+    line-height: 1.6;
+}
+
+.tags-projeto {
+    display: flex;
+    gap: var(--espaco-xs);
+    flex-wrap: wrap;
+    margin-bottom: var(--espaco-md);
+}
+
+.tag {
+    background-color: var(--fundo-secundario);
+    color: var(--cor-primaria);
+    padding: 4px 12px;
+    border-radius: var(--borda-raio-grande);
+    font-size: var(--tamanho-pequeno);
+    font-weight: 500;
+    transition: all var(--transicao-rapida);
+}
+
+/* Pseudo-classe :hover nas tags */
+.tag:hover {
+    background-color: var(--cor-primaria);
+    color: var(--texto-claro);
+}
+
+.btn-projeto {
+    display: inline-block;
+    padding: var(--espaco-xs) var(--espaco-md);
+    background-color: var(--cor-primaria);
+    color: var(--texto-claro);
+    border-radius: var(--borda-raio-pequeno);
+    font-weight: 500;
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classes no botão */
+.btn-projeto:hover {
+    background-color: var(--cor-primaria-escura);
+    transform: translateX(5px);
+}
+
+.btn-projeto:active {
+    transform: scale(0.95);
+}
+
+/* ===================================
+   SEÇÃO: CONTATO
+   =================================== */
+
+.contato-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--espaco-lg);
+    margin-top: var(--espaco-md);
+}
+
+.contato-info h3 {
+    color: var(--cor-primaria);
+    font-size: var(--tamanho-titulo-2);
+    margin-bottom: var(--espaco-sm);
+}
+
+.contato-info p {
+    color: var(--texto-secundario);
+    margin-bottom: var(--espaco-md);
+    line-height: 1.8;
+}
+
+.items-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-sm);
+}
+
+.item-info {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-sm);
+    color: var(--texto-secundario);
+    transition: color var(--transicao-normal);
+}
+
+.item-info:hover {
+    color: var(--cor-primaria);
+}
+
+.icone-info {
+    font-size: 1.5rem;
+}
+
+.item-info a {
+    color: var(--cor-primaria);
+    font-weight: 500;
+    transition: color var(--transicao-normal);
+}
+
+.item-info a:hover {
+    color: var(--cor-primaria-escura);
+    text-decoration: underline;
+}
+
+/* Formulário */
+.formulario-contato {
+    background-color: var(--fundo-claro);
+    padding: var(--espaco-md);
+    border-radius: var(--borda-raio-medio);
+    box-shadow: var(--sombra-media);
+}
+
+.grupo-form {
+    margin-bottom: var(--espaco-md);
+}
+
+.grupo-form label {
+    display: block;
+    margin-bottom: var(--espaco-xs);
+    color: var(--texto-principal);
+    font-weight: 500;
+}
+
+.grupo-form input,
+.grupo-form textarea {
+    width: 100%;
+    padding: var(--espaco-sm);
+    border: 2px solid var(--fundo-secundario);
+    border-radius: var(--borda-raio-pequeno);
+    font-size: 1rem;
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classe :focus nos inputs */
+.grupo-form input:focus,
+.grupo-form textarea:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Pseudo-classe :invalid para validação */
+.grupo-form input:invalid,
+.grupo-form textarea:invalid {
+    border-color: var(--fundo-secundario);
+}
+
+/* Quando o campo foi preenchido errado */
+.grupo-form input.erro,
+.grupo-form textarea.erro {
+    border-color: var(--cor-erro);
+}
+
+.grupo-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.mensagem-erro {
+    display: block;
+    color: var(--cor-erro);
+    font-size: var(--tamanho-pequeno);
+    margin-top: var(--espaco-xs);
+    min-height: 20px;
+}
+
+.btn-enviar {
+    width: 100%;
+    padding: var(--espaco-sm) var(--espaco-md);
+    background-color: var(--cor-primaria);
+    color: var(--texto-claro);
+    border-radius: var(--borda-raio-pequeno);
+    font-size: var(--tamanho-grande);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transicao-normal);
+}
+
+/* Pseudo-classes no botão de enviar */
+.btn-enviar:hover {
+    background-color: var(--cor-primaria-escura);
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-media);
+}
+
+.btn-enviar:active {
+    transform: translateY(0);
+}
+
+.btn-enviar:disabled {
+    background-color: var(--texto-secundario);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+.footer {
+    background-color: var(--fundo-escuro);
+    color: var(--texto-claro);
+    padding: var(--espaco-md) 0;
+    text-align: center;
+}
+
+.footer p {
+    margin: var(--espaco-xs) 0;
+    opacity: 0.8;
+}
+
+/* ===================================
+   RESPONSIVIDADE - TABLET
+   =================================== */
+
+@media (max-width: 1024px) {
+    .sobre-conteudo {
+        grid-template-columns: 250px 1fr;
+        gap: var(--espaco-md);
+    }
+    
+    .contato-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===================================
+   RESPONSIVIDADE - MOBILE
+   =================================== */
+
+@media (max-width: 768px) {
+    /* Ajustes de tipografia */
+    :root {
+        --tamanho-titulo-1: 2rem;
+        --tamanho-titulo-2: 1.5rem;
+        --tamanho-titulo-3: 1.25rem;
+    }
+    
+    /* Menu mobile */
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 65px;
+        flex-direction: column;
+        background-color: var(--fundo-claro);
+        width: 100%;
+        text-align: center;
+        transition: left var(--transicao-normal);
+        box-shadow: var(--sombra-grande);
+        padding: var(--espaco-md) 0;
+        gap: 0;
+    }
+    
+    .nav-menu.ativo {
+        left: 0;
+    }
+    
+    .nav-link {
+        display: block;
+        padding: var(--espaco-sm);
+        border-radius: 0;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    /* Seções */
+    .secao {
+        padding: var(--espaco-lg) 0;
+        min-height: auto;
+    }
+    
+    /* Sobre */
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+    }
+    
+    .sobre-imagem {
+        position: static;
+    }
+    
+    .foto-perfil {
+        max-width: 250px;
+        margin: 0 auto;
+    }
+    
+    .lista-hobbies {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Formação */
+    .formacao-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Portfólio */
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --tamanho-base: 14px;
+    }
+    
+    .container {
+        padding: 0 var(--espaco-sm);
+    }
+}

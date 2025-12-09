@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Meta tags obrigatórias -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entre em contato com Giovani">
+    <meta name="keywords" content="contato, email, mensagem, Giovani">
+    <meta name="author" content="Giovani">
+
+    <title>Giovani - Contato | Portfólio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===================================
+         HEADER - Menu de navegação fixo
+         =================================== -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <!-- Logo/Nome -->
+                <a href="index.html" class="logo">Giovani</a>
+
+                <!-- Menu de navegação -->
+                <ul class="nav-menu">
+                    <li><a href="sobre.html" class="nav-link">Sobre mim</a></li>
+                    <li><a href="formacao.html" class="nav-link">Formação</a></li>
+                    <li><a href="portfolio.html" class="nav-link">Portfólio</a></li>
+                    <li><a href="contato.html" class="nav-link">Contato</a></li>
+                </ul>
+
+                <!-- Botão de alternância de tema -->
+                <button class="theme-toggle" aria-label="Alternar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+
+                <!-- Botão menu mobile (hamburguer) -->
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===================================
+         MAIN - Conteúdo principal
+         =================================== -->
+    <main>
+        <!-- Seção: Contato -->
+        <section class="secao secao-alternada" id="contato">
+            <div class="container">
+                <h1 class="titulo-secao">Contato</h1>
+                <p class="subtitulo-secao">Entre em contato comigo</p>
+
+                <div class="contato-wrapper">
+
+                    <!-- Coluna esquerda: Informações de contato -->
+                    <div class="contato-info">
+                        <h3>Vamos conversar?</h3>
+                        <p>
+                            Estou sempre aberto a novos projetos, colaborações e
+                            oportunidades de aprendizado. Preencha o formulário ao
+                            lado e entrarei em contato em breve!
+                        </p>
+                        <p>
+                            Se preferir, você também pode me encontrar através das
+                            informações abaixo:
+                        </p>
+
+                        <!-- Lista de informações de contato -->
+                        <div class="items-info">
+                            <!-- Email -->
+                            <div class="item-info">
+                                <span class="icone-info">📧</span>
+                                <span>giovanisilva@virthuz.com</span>
+                            </div>
+
+                            <!-- Localização -->
+                            <div class="item-info">
+                                <span class="icone-info">📍</span>
+                                <span>Torres, Rio Grande do Sul, Brasil</span>
+                            </div>
+
+                            <!-- GitHub -->
+                            <div class="item-info">
+                                <span class="icone-info">💼</span>
+                                <a href="https://github.com/Didyo20sS04" target="_blank" rel="noopener noreferrer">
+                                    GitHub
+                                </a>
+                            </div>
+
+                            <!-- LinkedIn -->
+                            <div class="item-info">
+                                <span class="icone-info">👔</span>
+                                <a href="https://linkedin.com/in/giovanisantossilva" target="_blank"
+                                    rel="noopener noreferrer">
+                                    LinkedIn
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna direita: Formulário de contato -->
+                    <form id="form-contato" class="formulario-contato">
+
+                        <!-- Campo: Nome -->
+                        <div class="grupo-form">
+                            <label for="nome">Nome completo *</label>
+                            <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required
+                                minlength="3">
+                            <span class="mensagem-erro" id="nome-erro"></span>
+                        </div>
+
+                        <!-- Campo: E-mail -->
+                        <div class="grupo-form">
+                            <label for="email">E-mail *</label>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                            <span class="mensagem-erro" id="email-erro"></span>
+                        </div>
+
+                        <!-- Campo: Mensagem -->
+                        <div class="grupo-form">
+                            <label for="mensagem">Mensagem *</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" placeholder="Digite sua mensagem..."
+                                required minlength="10"></textarea>
+                            <span class="mensagem-erro" id="mensagem-erro"></span>
+                        </div>
+
+                        <!-- Botão de envio -->
+                        <button type="submit" class="btn-enviar">
+                            Enviar mensagem
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================
+         FOOTER - Rodapé
+         =================================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Giovani. Todos os direitos reservados.</p>
+            <p>Desenvolvido com HTML5, CSS3 e JavaScript - Trabalho acadêmico</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

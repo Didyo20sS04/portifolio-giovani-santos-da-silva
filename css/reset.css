@@ -1,0 +1,56 @@
+/* ===================================
+   RESET CSS
+   Normalização e definição de padrões
+   =================================== */
+
+/* Reset básico para todos os elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Remove estilos padrão de listas */
+ul, ol {
+    list-style: none;
+}
+
+/* Remove sublinhado de links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Remove bordas de imagens */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Normaliza botões */
+button {
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* Normaliza inputs */
+input, 
+textarea, 
+select {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Define scroll suave para toda a página */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Define altura mínima do body */
+body {
+    min-height: 100vh;
+    line-height: 1.6;
+}
